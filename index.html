@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primo Soccorso per Elettrocuzione</title>
+    <style>
+        @media print {
+            body { margin: 0; }
+            .no-print { display: none; }
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            max-width: 210mm;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .poster {
+            background: white;
+            border: 8px solid #dc3545;
+            box-shadow: 0 0 30px rgba(0,0,0,0.2);
+        }
+        
+        .emergency-header {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .emergency-header h1 {
+            margin: 0;
+            font-size: 36px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .emergency-header .subtitle {
+            font-size: 18px;
+            margin-top: 10px;
+            opacity: 0.95;
+        }
+        
+        .emergency-number {
+            background: white;
+            color: #dc3545;
+            font-size: 72px;
+            font-weight: bold;
+            padding: 20px;
+            text-align: center;
+            margin: 0;
+            border-top: 5px solid #ffc107;
+            border-bottom: 5px solid #ffc107;
+            letter-spacing: 10px;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .danger-warning {
+            background: #fff3cd;
+            border: 4px solid #ffc107;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 8px;
+        }
+        
+        .danger-warning h2 {
+            color: #856404;
+            margin: 0 0 10px 0;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .danger-warning ul {
+            margin: 10px 0;
+            padding-left: 25px;
+            color: #856404;
+            font-size: 16px;
+            line-height: 1.8;
+        }
+        
+        .step {
+            background: #f8f9fa;
+            border-left: 8px solid #dc3545;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .step-number {
+            display: inline-block;
+            background: #dc3545;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 50px;
+            font-size: 28px;
+            font-weight: bold;
+            margin-right: 15px;
+            float: left;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .step-content {
+            overflow: hidden;
+        }
+        
+        .step-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+        }
+        
+        .step-description {
+            font-size: 16px;
+            color: #555;
+            line-height: 1.8;
+        }
+        
+        .step-actions {
+            margin-top: 15px;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            border: 2px solid #dee2e6;
+        }
+        
+        .action-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #dee2e6;
+            font-size: 15px;
+        }
+        
+        .action-item:last-child {
+            border-bottom: none;
+        }
+        
+        .action-item::before {
+            content: "▶";
+            color: #dc3545;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .critical-box {
+            background: #dc3545;
+            color: white;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        
+        .critical-box .big-text {
+            font-size: 28px;
+            margin: 10px 0;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .info-box {
+            background: #e3f2fd;
+            border: 3px solid #2196f3;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        
+        .info-box h3 {
+            color: #1565c0;
+            margin: 0 0 15px 0;
+            font-size: 18px;
+        }
+        
+        .info-box ul {
+            margin: 0;
+            padding-left: 20px;
+            line-height: 1.8;
+        }
+        
+        .contact-section {
+            background: #28a745;
+            color: white;
+            padding: 25px;
+            margin-top: 30px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .contact-section h2 {
+            margin: 0 0 20px 0;
+            font-size: 24px;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .contact-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px;
+            border-radius: 6px;
+        }
+        
+        .contact-label {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        
+        .contact-number {
+            font-size: 24px;
+            font-weight: bold;
+            border: 2px solid white;
+            padding: 8px;
+            border-radius: 4px;
+            background: rgba(255,255,255,0.1);
+        }
+        
+        .footer {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            font-size: 12px;
+        }
+        
+        .print-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 20px auto;
+            display: block;
+            border-radius: 6px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+        
+        .print-btn:hover {
+            background: #c82333;
+        }
+    </style>
+</head>
+<body>
+    <button class="print-btn no-print" onclick="window.print()">🖨️ Stampa Cartello (A3 consigliato)</button>
+    
+    <div class="poster">
+        <div class="emergency-header">
+            <h1>🚨 EMERGENZA ELETTROCUZIONE 🚨</h1>
+            <div class="subtitle">Procedura di Primo Soccorso</div>
+        </div>
+
+        <div class="emergency-number">
+            118
+        </div>
+
+        <div class="content">
+            <div class="danger-warning">
+                <h2>⚠️ PERICOLO DI MORTE - NON TOCCARE LA VITTIMA</h2>
+                <ul>
+                    <li><strong>NON toccare l'infortunato</strong> se è ancora a contatto con parti in tensione</li>
+                    <li><strong>NON utilizzare acqua</strong> per spegnere eventuali incendi elettrici</li>
+                    <li><strong>NON spostare la vittima</strong> se non necessario per la sua sicurezza</li>
+                    <li><strong>Mantenere la calma</strong> e seguire la procedura passo dopo passo</li>
+                </ul>
+            </div>
+
+            <!-- PASSO 1 -->
+            <div class="step">
+                <div class="step-number">1</div>
+                <div class="step-content">
+                    <div class="step-title">INTERROMPERE L'ALIMENTAZIONE ELETTRICA</div>
+                    <div class="step-description">
+                        La priorità assoluta è eliminare la fonte di pericolo.
+                    </div>
+                    <div class="step-actions">
+                        <div class="action-item">Aprire l'interruttore generale a monte</div>
+                        <div class="action-item">Staccare la spina dell'apparecchiatura</div>
+                        <div class="action-item">Sezionare tutti i punti di alimentazione</div>
+                        <div class="action-item">Se impossibile: allontanare la vittima con materiale isolante (legno secco, plastica)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASSO 2 -->
+            <div class="step">
+                <div class="step-number">2</div>
+                <div class="step-content">
+                    <div class="step-title">CHIAMARE IMMEDIATAMENTE I SOCCORSI</div>
+                    <div class="step-description">
+                        Allertare il 118 fornendo informazioni precise.
+                    </div>
+                    <div class="step-actions">
+                        <div class="action-item">Comunicare: "Incidente da elettrocuzione"</div>
+                        <div class="action-item">Indicare l'indirizzo esatto e punto di accesso</div>
+                        <div class="action-item">Descrivere lo stato della vittima</div>
+                        <div class="action-item">Indicare la tensione coinvolta (se nota)</div>
+                        <div class="action-item">NON riattaccare fino a quando l'operatore non lo dice</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASSO 3 -->
+            <div class="step">
+                <div class="step-number">3</div>
+                <div class="step-content">
+                    <div class="step-title">VALUTARE LO STATO DI COSCIENZA</div>
+                    <div class="step-description">
+                        Verificare se la vittima è cosciente e risponde agli stimoli.
+                    </div>
+                    <div class="step-actions">
+                        <div class="action-item">Chiamare la vittima ad alta voce</div>
+                        <div class="action-item">Scuotere delicatamente le spalle</div>
+                        <div class="action-item">Se risponde: tranquillizzarla e tenerla ferma</div>
+                        <div class="action-item">Se NON risponde: procedere al punto 4</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASSO 4 -->
+            <div class="step">
+                <div class="step-number">4</div>
+                <div class="step-content">
+                    <div class="step-title">CONTROLLARE IL RESPIRO</div>
+                    <div class="step-description">
+                        Se la vittima è incosciente, verificare se respira normalmente.
+                    </div>
+                    <div class="step-actions">
+                        <div class="action-item">Aprire le vie aeree: sollevare mento, estendere testa</div>
+                        <div class="action-item">Guardare, ascoltare, sentire per 10 secondi</div>
+                        <div class="action-item">Se respira: posizione laterale di sicurezza</div>
+                        <div class="action-item">Se NON respira: iniziare RCP (punto 5)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PASSO 5 -->
+            <div class="step">
+                <div class="step-number">5</div>
+                <div class="step-content">
+                    <div class="step-title">RIANIMAZIONE CARDIOPOLMONARE (RCP)</div>
+                    <div class="step-description">
+                        Se la vittima non respira, iniziare immediatamente la RCP.
+                    </div>
+                    <div class="step-actions">
+                        <div class="action-item"><strong>30 COMPRESSIONI TORACICHE:</strong> centro del torace, 100-120 al minuto, profondità 5-6 cm</div>
+                        <div class="action-item"><strong>2 VENTILAZIONI:</strong> bocca a bocca o bocca-naso (se addestrati)</div>
+                        <div class="action-item">Continuare cicli 30:2 senza interruzione</div>
+                        <div class="action-item">Se disponibile: utilizzare il DAE seguendo le istruzioni vocali</div>
+                        <div class="action-item">NON interrompere fino all'arrivo dei soccorsi</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="critical-box">
+                <div>⏱️ OGNI SECONDO CONTA ⏱️</div>
+                <div class="big-text">La RCP deve iniziare entro 3-4 minuti</div>
+                <div>Dopo 10 minuti senza ossigeno il cervello subisce danni irreversibili</div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>📍 POSIZIONE LATERALE DI SICUREZZA</h3>
+                    <ul>
+                        <li>Vittima incosciente che respira</li>
+                        <li>Su un fianco</li>
+                        <li>Testa estesa all'indietro</li>
+                        <li>Controllo continuo del respiro</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h3>🔥 USTIONI DA ELETTRICITÀ</h3>
+                    <ul>
+                        <li>NON rimuovere i vestiti bruciati</li>
+                        <li>Raffreddare con acqua corrente (solo dopo aver tolto tensione)</li>
+                        <li>Coprire con garze sterili</li>
+                        <li>Non applicare creme o unguenti</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="info-grid">
+                <div class="info-box">
+                    <h3>⚡ SEGNI DI ELETTROCUZIONE</h3>
+                    <ul>
+                        <li>Perdita di coscienza</li>
+                        <li>Ustioni nei punti di contatto</li>
+                        <li>Arresto respiratorio/cardiaco</li>
+                        <li>Contrazioni muscolari</li>
+                        <li>Confusione mentale</li>
+                    </ul>
+                </div>
+
+                <div class="info-box">
+                    <h3>⚠️ ATTENZIONE</h3>
+                    <ul>
+                        <li>Anche una scossa "leggera" può causare danni interni</li>
+                        <li>Tutte le vittime devono essere visitate in ospedale</li>
+                        <li>L'arresto cardiaco può verificarsi anche ore dopo</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="contact-section">
+                <h2>📞 NUMERI DI EMERGENZA</h2>
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <div class="contact-label">EMERGENZA SANITARIA</div>
+                        <div class="contact-number">118</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">VIGILI DEL FUOCO</div>
+                        <div class="contact-number">115</div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-label">NUMERO UNICO EMERGENZE</div>
+                        <div class="contact-number">112</div>
+                    </div>
+                </div>
+                <div style="margin-top: 20px; padding: 15px; background: rgba(255,255,255,0.2); border-radius: 6px;">
+                    <div style="font-size: 14px; margin-bottom: 10px;">NUMERI INTERNI AZIENDALI:</div>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <div style="font-size: 12px; opacity: 0.8;">RSPP / Resp. Sicurezza:</div>
+                            <div style="font-size: 18px; border: 2px dashed white; padding: 5px; margin-top: 5px;">_____________</div>
+                        </div>
+                        <div>
+                            <div style="font-size: 12px; opacity: 0.8;">Addetto Primo Soccorso:</div>
+                            <div style="font-size: 18px; border: 2px dashed white; padding: 5px; margin-top: 5px;">_____________</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #fff3cd; border: 3px solid #ffc107; padding: 20px; margin-top: 30px; border-radius: 8px;">
+                <h3 style="color: #856404; margin: 0 0 15px 0;">📚 FORMAZIONE OBBLIGATORIA</h3>
+                <div style="color: #856404; line-height: 1.8;">
+                    Tutti i lavoratori che operano su impianti elettrici devono ricevere formazione specifica sul primo soccorso in caso di elettrocuzione. È fortemente raccomandato un corso pratico di BLS-D (Basic Life Support - Defibrillation).
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <strong>IMPORTANTE:</strong> Questo cartello deve essere affisso in tutti i luoghi dove si effettuano lavori elettrici<br>
+            Verificare periodicamente la leggibilità e l'aggiornamento dei numeri di emergenza<br><br>
+            Conforme a: D.Lgs. 81/2008 | Linee Guida Primo Soccorso Aziendale<br>
+            Documento generato da: Il Canteràno - Blog Sicurezza sul Lavoro | www.ilcanterano.it
+        </div>
+    </div>
+</body>
+</html>
